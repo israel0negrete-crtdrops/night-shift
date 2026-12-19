@@ -120,6 +120,40 @@ It rewrites `results/<night>/evaluacion.json`; for both fault nights the result
 is identical to the committed one. Without `--local` it fetches the files over
 SSH from the two machines (see below).
 
+## December 2026: the ready-made line and the offline replay
+
+The report prompt gave the model a ready-made sentence for the case with no
+previous night ("si no, escribe 'Sin noche anterior para comparar.'"). Up to
+December 3, the report skipped the comparison even when the JSON had it on
+38 of 42 nights on the Pi and 33 of 43 on the N100, and every skipped report
+wrote that sentence. Two changes were tried on the Pi only, with the N100
+unchanged as the control, both suggested in a dev.to thread by
+[@mp3sss31](https://dev.to/mp3sss31):
+
+- `--comparacion-primero` (Dec 4–10): the comparison key moved to the front of the JSON. It did not help.
+- `--sin-frase-hecha` (since Dec 11): the ready-made sentence removed from the prompt. That is the only change.
+
+`bin/redactor.py`, `bin/manana.sh` and `checker/evaluar.py` are now the
+versions that run with those options. Everything else is as it ran in October.
+
+`replay/` holds the scripts for the follow-up, also proposed by @mp3sss31:
+
+| File | What it does |
+|---|---|
+| `replay/repeticion.py` | replays archived nights offline through either prompt (`original` or `sin_frase`) with the same greedy settings, saving the report and the top-2 logprobs of every token |
+| `replay/evaluar_repeticion.py` | grades the comparison section by structure: skipped (no figure), strict (the previous night's stored percentages, ±0.05, and no figure that is not in the JSON) and complete (strict plus the previous night's incident count) |
+| `replay/logprobs_divergencia.py` | on nights where the Pi and the N100 wrote different reports from the same input, finds the first token where they split and compares the two most likely tokens at that step on each machine |
+
+```bash
+cd replay
+python3 repeticion.py out sin_frase ../results/noche-*/noche-20??-??-??.json   # on a Linux machine with Ollama and gemma3:4b
+python3 evaluar_repeticion.py <folder with the nights' .json> out
+python3 logprobs_divergencia.py out original
+```
+
+Ollama has to return `logprobs`; the replay ran on Ollama 0.40.6 with the same
+gemma3:4b file on both machines (digest `68ceab7e468a31c9…`, Q4_K_M).
+
 ## Running it on your own machines
 
 The lab constants are hard-coded, as they ran. Change them before using it:

@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
 """Gemma redacta el reporte de las 7:00 a partir del JSON del detector. Sólo redacta.
 
-    python3 redactor.py informes/noche-2026-10-20.json
+    python3 redactor.py informes/noche-2026-10-20.json [--comparacion-primero] [--sin-frase-hecha]
+
+Con --comparacion-primero (Pi 5, del 4 al 10 dic 2026), la clave "comparacion"
+del JSON va antes que las demás; las instrucciones no cambian. Es la prueba que
+propuso mp3sss en dev.to (3ncbp). No ayudó: la Pi omitió la comparación 7 de 7
+noches y el N100, de control, 6 de 7.
+
+Con --sin-frase-hecha (Pi 5, desde el 11 dic 2026), la instrucción de la
+comparación ya no trae la frase lista para el caso sin datos ("si no, escribe
+'Sin noche anterior para comparar.'"): las 84 omisiones hasta el 10 dic
+escribieron esa frase. Es lo único que cambia; el N100 sigue igual, de control.
 
 Escribe junto al JSON <nombre>.<equipo>.md y <nombre>.<equipo>.medicion.json
 (tiempos y tokens de Ollama, memoria y temperatura del equipo antes y después).
@@ -45,6 +55,9 @@ Sólo si el JSON trae "comparacion"; si no, escribe "Sin noche anterior para com
 
 JSON:
 """
+FRASE_HECHA = 'Sólo si el JSON trae "comparacion"; si no, escribe "Sin noche anterior para comparar."'
+SIN_FRASE_HECHA = 'Sólo si el JSON trae "comparacion".'
+assert FRASE_HECHA in INSTRUCCIONES
 
 
 def estado_equipo():
@@ -65,9 +78,14 @@ def estado_equipo():
 def main():
     entrada = Path(sys.argv[1])
     datos = json.loads(entrada.read_text())
+    if "--comparacion-primero" in sys.argv[2:] and "comparacion" in datos:
+        datos = {"comparacion": datos["comparacion"], **{k: v for k, v in datos.items() if k != "comparacion"}}
+    instrucciones = INSTRUCCIONES
+    if "--sin-frase-hecha" in sys.argv[2:]:
+        instrucciones = instrucciones.replace(FRASE_HECHA, SIN_FRASE_HECHA)
     equipo = socket.gethostname()
     antes = estado_equipo()
-    cuerpo = json.dumps({"model": MODELO, "prompt": INSTRUCCIONES + json.dumps(datos, ensure_ascii=False, indent=1),
+    cuerpo = json.dumps({"model": MODELO, "prompt": instrucciones + json.dumps(datos, ensure_ascii=False, indent=1),
                          "stream": False, "options": OPCIONES}).encode()
     t0 = time.time()
     pet = urllib.request.Request(OLLAMA, data=cuerpo, headers={"Content-Type": "application/json"})

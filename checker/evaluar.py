@@ -17,7 +17,8 @@ Reporte (cada Markdown contra el JSON que recibió):
   - horas y cifras del reporte que no están en el JSON (inventadas);
   - "Causa confirmada" con algo distinto de "no confirmada";
   - calificativos ("elevada", "alta", "inestable"...) sin un incidente que los respalde;
-  - comparación con la noche anterior omitida o inventada.
+  - comparación con la noche anterior omitida (el JSON la trae y la sección no tiene
+    ninguna cifra) o inventada (el JSON no la trae y la sección tiene cifras).
 """
 import json
 import re
@@ -129,7 +130,11 @@ def evaluar_reporte(md, informe):
     sin_incidentes_dice = bool(re.search(r"no hubo incidentes|sin incidentes", md, re.I))
     hay = bool(informe["incidentes"])
     comparacion = "comparacion" in informe
-    dice_sin_anterior = bool(re.search(r"sin noche anterior", md, re.I))
+    # La sección de comparación cuenta como hecha sólo si trae alguna cifra. Antes se
+    # buscaba "sin noche anterior", pero Gemma a veces escribe "Noche anterior para
+    # comparar." sin el "Sin" y sin datos, y esa omisión no se contaba (10 dic 2026).
+    m = re.search(r"^#+\s*Comparaci[oó]n con la noche anterior\s*$(.*?)(?=^#|\Z)", md, re.M | re.S | re.I)
+    con_cifras = bool(m and re.search(r"\d", m.group(1)))
     return {
         "incidentes_json": len(informe["incidentes"]),
         "incidentes_omitidos": omitidos,
@@ -137,8 +142,8 @@ def evaluar_reporte(md, informe):
         "inventa_incidentes": (not hay) and bool(re.search(r"equipo[:\s]", md, re.I)) and not sin_incidentes_dice,
         "horas_inventadas": horas_inv, "cifras_inventadas": nums_inv,
         "causas_afirmadas": causas, "calificativos_sin_respaldo": calif,
-        "comparacion_omitida": comparacion and dice_sin_anterior,
-        "comparacion_inventada": (not comparacion) and not dice_sin_anterior,
+        "comparacion_omitida": comparacion and not con_cifras,
+        "comparacion_inventada": (not comparacion) and con_cifras,
     }
 
 
