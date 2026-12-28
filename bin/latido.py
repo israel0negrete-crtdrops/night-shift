@@ -16,7 +16,7 @@ import time
 from comun import EQUIPO, INTERVALO, N100, PUERTO_INTERMEDIARIO, ahora, anotar, bandera
 
 ARRANQUE = ahora()
-DESTINO = ("127.0.0.1" if EQUIPO.startswith("israel-MINI") else N100, PUERTO_INTERMEDIARIO)
+DESTINO = ("127.0.0.1" if EQUIPO.startswith("lab-n100") else N100, PUERTO_INTERMEDIARIO)
 
 
 def temperatura() -> float | None:

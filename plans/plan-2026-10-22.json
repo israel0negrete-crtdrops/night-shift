@@ -1,26 +1,26 @@
 [
  {
   "hora": "22:30",
-  "equipo": "pios",
+  "equipo": "lab-pi5",
   "escenario": "interrupcion"
  },
  {
   "hora": "23:20",
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "escenario": "latencia",
-  "de": "israel-MINI-N100C",
+  "de": "lab-n100",
   "ms": 5000,
   "min": 6
  },
  {
   "hora": "00:40",
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "escenario": "silencio",
   "min": 4
  },
  {
   "hora": "01:30",
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "escenario": "cpu",
   "procesos": 4,
   "min": 10,
@@ -28,29 +28,29 @@
  },
  {
   "hora": "02:50",
-  "equipo": "pios",
+  "equipo": "lab-pi5",
   "escenario": "memoria",
   "dejar_pct": 15,
   "min": 6
  },
  {
   "hora": "03:40",
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "escenario": "corte",
-  "de": "pios",
+  "de": "lab-pi5",
   "min": 7
  },
  {
   "hora": "04:50",
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "escenario": "latencia",
-  "de": "pios",
+  "de": "lab-pi5",
   "ms": 3000,
   "min": 8
  },
  {
   "hora": "05:50",
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "escenario": "pausa",
   "hasta": "06:45"
  }

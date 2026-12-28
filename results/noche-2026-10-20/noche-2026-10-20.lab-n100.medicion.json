@@ -1,5 +1,5 @@
 {
-  "equipo": "israel-MINI-N100C",
+  "equipo": "lab-n100",
   "modelo": "gemma3:4b",
   "opciones": {
     "temperature": 0,

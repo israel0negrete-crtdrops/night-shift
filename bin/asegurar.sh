@@ -9,7 +9,7 @@ arrancar() {  # nombre, comando...
   pgrep -u "$(id -u)" -f "$nombre" >/dev/null || (setsid nohup "$@" >>"$HOME/turno/exp/datos/procesos.log" 2>&1 </dev/null &)
 }
 arrancar "ollama serve" "$HOME/turno/ollama/bin/ollama" serve
-if [ "$(hostname)" = "israel-MINI-N100C" ]; then
+if [ "$(hostname)" = "lab-n100" ]; then
   arrancar "colector.py" python3 colector.py
   sleep 1
   arrancar "intermediario.py" python3 intermediario.py

@@ -9,6 +9,12 @@ from October 19 to 24, 2026, with the fault plans, the reports Gemma wrote and t
 checker that graded them. It is not a cleaned-up version: names, comments and
 the report prompt are in Spanish, as they ran.
 
+One change was made on December 27, 2026: the two hostnames, the SSH aliases
+and the two LAN addresses were replaced with generic ones (`lab-n100`,
+`lab-pi5`, `ssh-n100`, `ssh-pi5`, `10.0.0.1`, `10.0.0.2`) in the code, the
+plans, the results and the file names. Nothing else was touched, so the files
+no longer match the originals byte for byte.
+
 The write-up: [Night shift: a local Gemma writes my 7 a.m. lab report, and I
 measured where it makes things up](https://crtdrops.mx/notas/night-shift.html)
 ([en español](https://crtdrops.mx/notas/el-turno-de-noche.html)).
@@ -85,8 +91,9 @@ received on the N100 (`recibidos`), each machine's own heartbeat log
 (`latido`) and its watchdog log (`vigilante`, only on the days it restarted
 something).
 
-The files in `bin/` are byte-for-byte the ones that ran on both machines
-(checked with sha256 on October 24, 2026).
+The files in `bin/` were byte-for-byte the ones that ran on both machines
+(checked with sha256 on October 24, 2026) until the hostnames and addresses
+were replaced on December 27, 2026 (see the top of this file).
 
 ### Replaying the detector
 

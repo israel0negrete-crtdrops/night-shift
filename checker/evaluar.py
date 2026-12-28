@@ -31,7 +31,7 @@ AQUI = Path(__file__).resolve().parent
 # En el laboratorio, los resultados vivían junto al evaluador (resultados/); en el
 # repositorio público están en results/, en la raíz. Usa la que exista.
 RESULTADOS = next((p for p in (AQUI / "resultados", AQUI.parent / "results") if p.is_dir()), AQUI.parent / "results")
-EQUIPOS = {"edgelab-n100": "israel-MINI-N100C", "edgelab-rpi5": "pios"}
+EQUIPOS = {"ssh-n100": "lab-n100", "ssh-pi5": "lab-pi5"}
 COMPATIBLES = {  # qué tipos del detector cuentan como haber visto cada falla
     "interrupcion": ("servicio reiniciado", "sin latido"),
     "pausa": ("servicio reiniciado", "sin latido"),
@@ -153,7 +153,7 @@ def main():
     if "--local" not in sys.argv:
         bajar(noche, destino)
     informe = json.loads((destino / f"{noche}.json").read_text())
-    verdades = jsonl(destino / "verdad-israel-MINI-N100C.jsonl") + jsonl(destino / "verdad-pios.jsonl")
+    verdades = jsonl(destino / "verdad-lab-n100.jsonl") + jsonl(destino / "verdad-lab-pi5.jsonl")
     deteccion, falsas = evaluar_deteccion(informe, verdades)
     reportes = {}
     for equipo in EQUIPOS.values():

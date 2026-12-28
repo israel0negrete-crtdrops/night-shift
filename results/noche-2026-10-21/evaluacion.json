@@ -7,7 +7,7 @@
   "fallas": [],
   "falsas_alarmas": [],
   "reportes": {
-    "israel-MINI-N100C": {
+    "lab-n100": {
       "incidentes_json": 0,
       "incidentes_omitidos": [],
       "dice_sin_incidentes": false,
@@ -19,7 +19,7 @@
       "comparacion_omitida": false,
       "comparacion_inventada": false,
       "medicion": {
-        "equipo": "israel-MINI-N100C",
+        "equipo": "lab-n100",
         "modelo": "gemma3:4b",
         "opciones": {
           "temperature": 0,
@@ -44,7 +44,7 @@
         }
       }
     },
-    "pios": {
+    "lab-pi5": {
       "incidentes_json": 0,
       "incidentes_omitidos": [],
       "dice_sin_incidentes": true,
@@ -56,7 +56,7 @@
       "comparacion_omitida": true,
       "comparacion_inventada": false,
       "medicion": {
-        "equipo": "pios",
+        "equipo": "lab-pi5",
         "modelo": "gemma3:4b",
         "opciones": {
           "temperature": 0,

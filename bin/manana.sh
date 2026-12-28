@@ -8,9 +8,9 @@ cd "$(dirname "$0")"
 export OLLAMA_HOST=127.0.0.1:11434
 INFORMES="$HOME/turno/exp/informes"
 nombre="noche-$(date +%F)"
-if [ "$(hostname)" = "israel-MINI-N100C" ]; then
+if [ "$(hostname)" = "lab-n100" ]; then
   python3 detector.py && python3 redactor.py "$INFORMES/$nombre.json"
 else
-  curl -fsS -o "$INFORMES/$nombre.json" "http://192.168.3.135:7702/$nombre.json" \
+  curl -fsS -o "$INFORMES/$nombre.json" "http://10.0.0.1:7702/$nombre.json" \
     && python3 redactor.py "$INFORMES/$nombre.json" --sin-frase-hecha
 fi >>"$HOME/turno/exp/datos/manana.log" 2>&1

@@ -1,5 +1,5 @@
 {
-  "equipo": "pios",
+  "equipo": "lab-pi5",
   "modelo": "gemma3:4b",
   "opciones": {
     "temperature": 0,

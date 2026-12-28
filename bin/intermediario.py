@@ -14,7 +14,7 @@ import time
 
 from comun import PUERTO_COLECTOR, PUERTO_INTERMEDIARIO, anotar, bandera
 
-EQUIPOS = {"192.168.3.163": "pios", "127.0.0.1": "israel-MINI-N100C"}
+EQUIPOS = {"10.0.0.2": "lab-pi5", "127.0.0.1": "lab-n100"}
 
 
 class Paso(socketserver.StreamRequestHandler):

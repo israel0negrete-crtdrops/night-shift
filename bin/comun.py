@@ -17,7 +17,7 @@ for d in (DATOS, CONTROL, INFORMES):
     d.mkdir(parents=True, exist_ok=True)
 
 EQUIPO = socket.gethostname()
-N100 = "192.168.3.135"
+N100 = "10.0.0.1"
 PUERTO_COLECTOR = 7700          # sólo en 127.0.0.1 del N100
 PUERTO_INTERMEDIARIO = 7701     # por aquí entra el flujo experimental
 PUERTO_INFORMES = 7702          # lectura de los informes, para la Pi

@@ -9,7 +9,7 @@ vigilante, intermediario) o carga acotada del propio equipo. Nunca reinicia el
 equipo, ni toca su red real ni servicios del sistema. Lo que pasó de verdad
 (inicio, fin real, qué se hizo) queda en datos/verdad-*.jsonl, que el detector no lee.
 
-Plan: [{"hora": "23:10", "equipo": "pios", "escenario": "silencio", "min": 5, ...}, ...]
+Plan: [{"hora": "23:10", "equipo": "lab-pi5", "escenario": "silencio", "min": 5, ...}, ...]
 Escenarios:
   interrupcion  mata el latido; el vigilante lo levanta a los 30 s
   pausa         mata el latido y no lo deja volver hasta "hasta" (queda sin resolver)
@@ -31,7 +31,7 @@ from datetime import datetime, timedelta
 
 from comun import CONTROL, EQUIPO, anotar, leer_jsonl, DATOS, dia
 
-NOMBRE = {"israel-MINI-N100C": "N100", "pios": "Raspberry Pi 5"}
+NOMBRE = {"lab-n100": "N100", "lab-pi5": "Raspberry Pi 5"}
 
 
 def verdad(**d):

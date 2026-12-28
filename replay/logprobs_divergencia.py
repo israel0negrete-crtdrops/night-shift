@@ -14,11 +14,11 @@ from pathlib import Path
 
 carpeta = Path(sys.argv[1])
 modo = sys.argv[2] if len(sys.argv) > 2 else "original"
-equipos = ("pios", "israel-MINI-N100C")
+equipos = ("lab-pi5", "lab-n100")
 out = []
-for f in sorted(carpeta.glob(f"noche-*.pios.{modo}.logprobs.json")):
+for f in sorted(carpeta.glob(f"noche-*.lab-pi5.{modo}.logprobs.json")):
     nombre = f.name.split(".")[0]
-    g = carpeta / f"{nombre}.israel-MINI-N100C.{modo}.logprobs.json"
+    g = carpeta / f"{nombre}.lab-n100.{modo}.logprobs.json"
     if not g.exists():
         continue
     a, b = json.loads(f.read_text())["tokens"], json.loads(g.read_text())["tokens"]

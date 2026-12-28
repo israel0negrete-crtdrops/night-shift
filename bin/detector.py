@@ -26,8 +26,8 @@ from datetime import datetime, timedelta
 from comun import DATOS, INFORMES, INTERVALO, dia, leer_jsonl
 
 HUECO = 3 * INTERVALO
-EQUIPOS = ["israel-MINI-N100C", "pios"]
-NOMBRE = {"israel-MINI-N100C": "N100", "pios": "Raspberry Pi 5"}
+EQUIPOS = ["lab-n100", "lab-pi5"]
+NOMBRE = {"lab-n100": "N100", "lab-pi5": "Raspberry Pi 5"}
 
 
 def hora(t):
@@ -144,7 +144,7 @@ def main():
     equipos, incidentes = [], []
     for equipo in EQUIPOS:
         filas = sorted((f for f in recibidos if f.get("equipo") == equipo), key=lambda f: f["recibido"])
-        propios = vigilante if equipo == "israel-MINI-N100C" else []
+        propios = vigilante if equipo == "lab-n100" else []
         inc = incidentes_de(equipo, filas, desde, hasta, propios)
         incidentes += inc
         llegados = len(filas)
