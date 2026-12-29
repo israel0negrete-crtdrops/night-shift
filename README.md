@@ -15,6 +15,10 @@ and the two LAN addresses were replaced with generic ones (`lab-n100`,
 plans, the results and the file names. Nothing else was touched, so the files
 no longer match the originals byte for byte.
 
+On December 29, 2026 the same hostname change was applied to the gzipped raw data in
+`results/crudos/`, which the first pass had missed; until then the replay below
+gave a different JSON.
+
 The write-up: [Night shift: a local Gemma writes my 7 a.m. lab report, and I
 measured where it makes things up](https://crtdrops.mx/notas/night-shift.html)
 ([en español](https://crtdrops.mx/notas/el-turno-de-noche.html)).
